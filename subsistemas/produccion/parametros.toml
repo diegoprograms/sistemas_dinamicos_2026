@@ -1,0 +1,7 @@
+[ejemplo]
+producto = "Fríjol seco en grano"
+territorio = "Facatativá"
+periodo = "2026-11"
+area_cosechada_ha = 5.0
+rendimiento_t_ha = 2.5
+fuente = "Ejemplo sintético"
