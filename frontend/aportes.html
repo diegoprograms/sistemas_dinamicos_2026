@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aportes comunitarios</title>
+  <link rel="stylesheet" href="/estilos.css">
+  <script src="/aportes.js" defer></script>
+</head>
+<body>
+  <!-- navegacion-general -->
+  <main class="contenedor">
+    <h1 id="titulo-aportes">Aportes comunitarios</h1>
+    <section class="panel aportes" aria-label="Registrar aportes">
+      <label>Código de comunidad <input id="codigo-comunidad" type="password" autocomplete="off"></label>
+      <p>Usa el código de tu comunidad si la instancia lo solicita.</p>
+      <form id="aporte-manual">
+        <h2>Agregar un registro</h2>
+        <div class="campos-aporte">
+          <label>Fecha <input name="fecha" type="date" required></label>
+          <label>Producto <input name="producto" maxlength="160" required></label>
+          <label id="campo-tipo">Tipo de movimiento
+            <select name="tipo">
+              <option value="entrada_externa">Entrada externa</option>
+              <option value="salida">Salida</option>
+              <option value="perdida">Pérdida</option>
+            </select>
+          </label>
+          <label>Cantidad (kg) <input name="cantidad_kg" type="number" min="0" step="any" required></label>
+          <label>Fuente o método <input name="fuente" maxlength="160" required></label>
+        </div>
+        <button type="submit">Guardar registro</button>
+      </form>
+      <form id="aporte-csv">
+        <h2>Importar un CSV</h2>
+        <label>Archivo UTF-8 <input name="archivo" type="file" accept=".csv,text/csv" required></label>
+        <button type="submit">Importar</button>
+        <a id="plantilla-aportes" download="plantilla_aportes.csv">Descargar plantilla</a>
+        <p id="tipos-csv">Tipos admitidos: <code>entrada_externa</code>, <code>salida</code> y <code>perdida</code>.</p>
+      </form>
+      <p id="estado-aporte" role="status"></p>
+    </section>
+    <section class="panel" aria-labelledby="titulo-tabla">
+      <h2 id="titulo-tabla">Aportes guardados</h2>
+      <p id="estado-tabla" role="status"></p>
+      <div class="tabla-aportes" tabindex="0">
+        <table>
+          <thead><tr id="columnas-aportes"></tr></thead>
+          <tbody id="filas-aportes"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

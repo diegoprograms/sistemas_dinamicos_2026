@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Modelos de producción · Sistema hídrico-alimentario</title>
+  <link rel="stylesheet" href="/estilos.css">
+  <link rel="stylesheet" href="/produccion/estilos.css">
+  <script src="/produccion.js" defer></script>
+  <script src="/cosechas.js" defer></script>
+  <script src="/observaciones.js" defer></script>
+</head>
+<body>
+  <!-- navegacion-general -->
+  <main class="contenedor">
+    <section class="introduccion" aria-labelledby="titulo">
+      <p class="contexto">Facatativá</p>
+      <h1 id="titulo">Modelos de producción</h1>
+      <p>Compara la cosecha estimada y explora el crecimiento del cultivo durante el ciclo.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-cosechas">
+      <div class="encabezado">
+        <h2 id="titulo-cosechas">Cosechas reportadas en Facatativá</h2>
+        <label>Año <select id="anio-cosechas" disabled></select></label>
+      </div>
+      <p>Producción agrícola reportada, en toneladas según la presentación indicada.</p>
+      <p id="estado-cosechas" role="status">Cargando registros de la UPRA…</p>
+      <figure class="comparacion-cosechas" aria-labelledby="titulo-cosechas" aria-describedby="fuente-cosechas">
+        <ol id="barras-cosechas"></ol>
+        <figcaption id="fuente-cosechas">
+          <a href="https://www.datos.gov.co/d/uejq-wxrr">Fuente: Evaluaciones Agropecuarias Municipales, UPRA (2019–2025)</a>
+          <p>Para cultivos transitorios, desde 2022 la EVA registra cosechas efectivas del periodo. En 2019–2021 atribuye la producción a las siembras del periodo.</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="panel selector" aria-labelledby="cultivos-locales">
+      <h2 id="cultivos-locales">Cultivos de Facatativá</h2>
+      <label for="cultivo">Selecciona un cultivo</label>
+      <select id="cultivo" disabled></select>
+      <p id="ficha-cultivo" aria-live="polite"></p>
+    </section>
+
+    <div id="simulaciones">
+      <section aria-labelledby="comparacion">
+        <div class="encabezado"><h2 id="comparacion">Cosecha estimada</h2><span class="etiqueta">Escenario modelado</span></div>
+        <p id="estado-modelos" role="status">Cargando estimaciones…</p>
+        <div class="modelos">
+          <article id="tarjeta-referencia">
+            <h3>Área y rendimiento</h3>
+            <p class="valor" id="referencia">—</p>
+            <p class="formula">Q = A × Y</p>
+            <p>Multiplica el área cosechada por el rendimiento de referencia.</p>
+            <a href="https://inventariosen.dane.gov.co/ooee/ooee/19/">Fuente de variables · EVA</a>
+          </article>
+          <article>
+            <h3>Crecimiento logístico</h3>
+            <p class="formula">dB/dt = rB(1 − B/K)</p>
+            <p>Simula la biomasa y estima la materia seca del producto cosechado.</p>
+            <a id="estudio-frijol" href="https://publicacoes.unifal-mg.edu.br/revistas/index.php/sigmae/article/download/974/656/3890">Estudio de biomasa en fríjol común</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="curva">
+        <h2 id="curva">Biomasa durante el ciclo</h2>
+        <p id="biomasa-modelada"></p>
+        <p id="parametros-proyeccion"></p>
+        <form id="condiciones" class="condiciones">
+          <fieldset id="campos-condiciones" disabled>
+            <legend>Condiciones de la proyección</legend>
+            <div class="campos">
+              <label>Área cosechada (ha)
+                <input id="area-cosechada" name="area_cosechada_ha" type="number" min="0" step="any" required>
+              </label>
+              <label>Biomasa inicial (t/ha)
+                <input id="biomasa-inicial" name="biomasa_inicial_t_ha" type="number" step="any" required>
+              </label>
+              <label>Día de la primera medición
+                <input id="dia-inicial" name="dia_inicial" type="number" min="0" step="1" required>
+              </label>
+              <label>Día previsto de cosecha
+                <input id="dia-cosecha" name="dia_cosecha" type="number" min="1" step="1" required>
+              </label>
+            </div>
+            <p>Cuenta ambos días desde la siembra. Los campos parten de valores de ejemplo. La tasa de crecimiento, la capacidad y el índice de cosecha son supuestos para el cultivo seleccionado.</p>
+          </fieldset>
+        </form>
+        <div class="resultado-proyeccion">
+          <label for="logistico">Cosecha proyectada</label>
+          <output id="logistico" form="condiciones" for="area-cosechada biomasa-inicial dia-inicial dia-cosecha">—</output>
+        </div>
+        <p id="estado-proyeccion" role="status"></p>
+        <div class="controles-comparacion">
+          <button id="guardar-curva" type="button" disabled>Guardar curva para comparar</button>
+          <p>Cambia de cultivo después de guardar su curva. La gráfica compara biomasa seca por hectárea. En papa incluye los tubérculos.</p>
+          <p id="estado-comparacion" role="status"></p>
+        </div>
+        <canvas id="grafica" role="img" aria-label="Curvas de biomasa seca en toneladas por hectárea"></canvas>
+        <ul id="leyenda-curvas" class="leyenda-curvas" aria-label="Cultivos en la gráfica"></ul>
+        <p id="resumen-curva"></p>
+      </section>
+
+    </div>
+
+    <section class="panel observaciones" aria-labelledby="titulo-observaciones">
+      <h2 id="titulo-observaciones">Datos observados</h2>
+      <p>Registra mediciones de biomasa o cosecha. Esta tabla reúne las observaciones guardadas en la app.</p>
+      <label>Código de comunidad <input id="codigo-comunidad" type="password" autocomplete="off"></label>
+      <p>Usa el código de tu comunidad si la instancia lo solicita.</p>
+      <details>
+        <summary>Agregar una medición</summary>
+        <form id="registro-observacion">
+          <div class="campos-observacion">
+            <label>Cultivo <select name="cultivo" id="cultivo-observacion" required></select></label>
+            <label>Fecha de medición <input name="fecha" type="date" required></label>
+            <label>Lote o réplica <input name="lote" maxlength="160" required></label>
+            <label>Tipo de medición
+              <select name="tipo"><option value="biomasa">Biomasa</option><option value="cosecha">Cosecha</option></select>
+            </label>
+            <label>Día desde la siembra <input name="dia_desde_siembra" type="number" min="0" max="3660" step="1" required></label>
+            <label>Área muestreada (m²) <input name="area_m2" type="number" min="0" step="any" required></label>
+            <label>Masa seca medida (g) <input name="masa_seca_g" type="number" min="0" step="any" required></label>
+            <label>Fuente o método
+              <input name="fuente" list="opciones-fuente" maxlength="160" required>
+            </label>
+            <datalist id="opciones-fuente">
+              <option value="Muestreo de biomasa en surco y secado en estufa"></option>
+              <option value="Muestreo de biomasa en cuadrante y secado en estufa"></option>
+              <option value="Cosecha y pesaje de una parcela de área conocida"></option>
+              <option value="Pesaje de la cosecha total del lote"></option>
+              <option value="Registro de campo del productor"></option>
+              <option value="Datos publicados (indicar referencia)"></option>
+            </datalist>
+          </div>
+          <button type="submit">Guardar medición</button>
+        </form>
+      </details>
+      <details>
+        <summary>Importar mediciones desde CSV</summary>
+        <p>Usa la plantilla en UTF-8. Tipos aceptados: <code>biomasa</code> y <code>cosecha</code>.</p>
+        <p>Códigos de cultivo: <code>frijol</code>, <code>papa</code>, <code>arveja</code>, <code>maiz</code>, <code>fresa</code> y <code>haba</code>.</p>
+        <form id="importar-observaciones">
+          <label>Archivo CSV <input name="archivo" type="file" accept=".csv,text/csv" required></label>
+          <button type="submit">Importar</button>
+          <a id="plantilla-observaciones" download="plantilla_observaciones.csv">Descargar plantilla</a>
+        </form>
+      </details>
+      <p id="estado-observaciones" role="status"></p>
+      <div class="encabezado">
+        <label>Filtrar por cultivo <select id="filtro-observaciones"><option value="">Todos</option></select></label>
+        <button id="recargar-observaciones" type="button">Actualizar tabla</button>
+      </div>
+      <p id="estado-tabla-observaciones" role="status"></p>
+      <div class="tabla-observaciones" tabindex="0" aria-label="Observaciones guardadas">
+        <table>
+          <thead><tr><th scope="col">Fecha</th><th scope="col">Cultivo</th><th scope="col">Lote o réplica</th><th scope="col">Medición</th><th scope="col">Día</th><th scope="col">Área (m²)</th><th scope="col">Masa seca (g)</th><th scope="col">Masa seca (t/ha)</th><th scope="col">Fuente</th><th scope="col">Comunidad</th></tr></thead>
+          <tbody id="filas-observaciones"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel bibliografia" aria-labelledby="referencias">
+      <div class="encabezado">
+        <h2 id="referencias">Publicaciones recientes</h2>
+        <button id="actualizar" type="button">Buscar de nuevo</button>
+      </div>
+      <p>Resultados de Crossref sobre producción y crecimiento del cultivo seleccionado.</p>
+      <p id="estado-referencias" role="status"></p>
+      <ul id="resultados"></ul>
+    </section>
+  </main>
+</body>
+</html>

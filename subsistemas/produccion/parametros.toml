@@ -5,3 +5,57 @@ periodo = "2026-11"
 area_cosechada_ha = 5.0
 rendimiento_t_ha = 2.5
 fuente = "Ejemplo sintético"
+
+[logistico]
+# Parámetros sintéticos de biomasa aérea seca y cosecha.
+biomasa_inicial_t_ha = 0.08
+capacidad_t_ha = 6.0
+tasa_diaria = 0.075
+dias = 100
+indice_cosecha = 0.42
+
+# Escenarios didácticos. La cosecha se expresa como materia seca.
+[logistico_cultivos.papa]
+producto = "Tubérculos de papa (materia seca)"
+biomasa_modelada = "Biomasa seca total de la planta, incluidos los tubérculos"
+biomasa_inicial_t_ha = 0.12
+capacidad_t_ha = 12.0
+tasa_diaria = 0.060
+dias = 130
+indice_cosecha = 0.65
+
+[logistico_cultivos.arveja]
+producto = "Grano de arveja (materia seca)"
+biomasa_modelada = "Biomasa aérea seca, incluido el grano"
+biomasa_inicial_t_ha = 0.07
+capacidad_t_ha = 5.0
+tasa_diaria = 0.070
+dias = 105
+indice_cosecha = 0.38
+
+[logistico_cultivos.maiz]
+producto = "Grano de maíz (materia seca)"
+biomasa_modelada = "Biomasa aérea seca, incluido el grano"
+biomasa_inicial_t_ha = 0.10
+capacidad_t_ha = 15.0
+tasa_diaria = 0.055
+dias = 155
+indice_cosecha = 0.45
+
+[logistico_cultivos.fresa]
+producto = "Frutos de fresa (materia seca)"
+biomasa_modelada = "Biomasa aérea seca, incluidos los frutos"
+biomasa_inicial_t_ha = 0.15
+capacidad_t_ha = 4.0
+tasa_diaria = 0.055
+dias = 120
+indice_cosecha = 0.35
+
+[logistico_cultivos.haba]
+producto = "Grano de haba (materia seca)"
+biomasa_modelada = "Biomasa aérea seca, incluido el grano"
+biomasa_inicial_t_ha = 0.09
+capacidad_t_ha = 7.0
+tasa_diaria = 0.055
+dias = 135
+indice_cosecha = 0.36

@@ -1,0 +1,8 @@
+[
+  {"id":"frijol","nombre":"Fríjol seco en grano","producto":"Grano seco","especie":"Phaseolus vulgaris common bean","fuente":"Cultivo de referencia del proyecto","url":null},
+  {"id":"papa","nombre":"Papa","producto":"Tubérculo","especie":"Solanum tuberosum potato","fuente":"Caracterización municipal de Facatativá (2022)","url":"https://sedfacatativa.gov.co/wp-content/uploads/2022/10/CARACTERIZACION-2022.pdf#page=14"},
+  {"id":"arveja","nombre":"Arveja","producto":"Vaina o grano","especie":"Pisum sativum pea","fuente":"Caracterización municipal de Facatativá (2022)","url":"https://sedfacatativa.gov.co/wp-content/uploads/2022/10/CARACTERIZACION-2022.pdf#page=14"},
+  {"id":"maiz","nombre":"Maíz","producto":"Mazorca o grano","especie":"Zea mays maize","fuente":"Caracterización municipal de Facatativá (2022)","url":"https://sedfacatativa.gov.co/wp-content/uploads/2022/10/CARACTERIZACION-2022.pdf#page=14"},
+  {"id":"fresa","nombre":"Fresa","producto":"Fruto","especie":"Fragaria ananassa strawberry","fuente":"Caracterización municipal de Facatativá (2022)","url":"https://sedfacatativa.gov.co/wp-content/uploads/2022/10/CARACTERIZACION-2022.pdf#page=14"},
+  {"id":"haba","nombre":"Haba","producto":"Vaina o grano","especie":"Vicia faba faba bean","fuente":"Manual de servicios FINAGRO (2020)","url":"https://www.finagro.com.co/sites/default/files/documents/2020-02/Manual%20de%20Servicios%20v20.03.pdf#page=157"}
+]
