@@ -19,91 +19,6 @@
       <p>Compara la cosecha estimada y explora el crecimiento del cultivo durante el ciclo.</p>
     </section>
 
-    <section class="panel" aria-labelledby="titulo-cosechas">
-      <div class="encabezado">
-        <h2 id="titulo-cosechas">Cosechas reportadas en Facatativá</h2>
-        <label>Año <select id="anio-cosechas" disabled></select></label>
-      </div>
-      <p>Producción agrícola reportada, en toneladas según la presentación indicada.</p>
-      <p id="estado-cosechas" role="status">Cargando registros de la UPRA…</p>
-      <figure class="comparacion-cosechas" aria-labelledby="titulo-cosechas" aria-describedby="fuente-cosechas">
-        <ol id="barras-cosechas"></ol>
-        <figcaption id="fuente-cosechas">
-          <a href="https://www.datos.gov.co/d/uejq-wxrr">Fuente: Evaluaciones Agropecuarias Municipales, UPRA (2019–2025)</a>
-          <p>Para cultivos transitorios, desde 2022 la EVA registra cosechas efectivas del periodo. En 2019–2021 atribuye la producción a las siembras del periodo.</p>
-        </figcaption>
-      </figure>
-    </section>
-
-    <section class="panel selector" aria-labelledby="cultivos-locales">
-      <h2 id="cultivos-locales">Cultivos de Facatativá</h2>
-      <label for="cultivo">Selecciona un cultivo</label>
-      <select id="cultivo" disabled></select>
-      <p id="ficha-cultivo" aria-live="polite"></p>
-    </section>
-
-    <div id="simulaciones">
-      <section aria-labelledby="comparacion">
-        <div class="encabezado"><h2 id="comparacion">Cosecha estimada</h2><span class="etiqueta">Escenario modelado</span></div>
-        <p id="estado-modelos" role="status">Cargando estimaciones…</p>
-        <div class="modelos">
-          <article id="tarjeta-referencia">
-            <h3>Área y rendimiento</h3>
-            <p class="valor" id="referencia">—</p>
-            <p class="formula">Q = A × Y</p>
-            <p>Multiplica el área cosechada por el rendimiento de referencia.</p>
-            <a href="https://inventariosen.dane.gov.co/ooee/ooee/19/">Fuente de variables · EVA</a>
-          </article>
-          <article>
-            <h3>Crecimiento logístico</h3>
-            <p class="formula">dB/dt = rB(1 − B/K)</p>
-            <p>Simula la biomasa y estima la materia seca del producto cosechado.</p>
-            <a id="estudio-frijol" href="https://publicacoes.unifal-mg.edu.br/revistas/index.php/sigmae/article/download/974/656/3890">Estudio de biomasa en fríjol común</a>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" aria-labelledby="curva">
-        <h2 id="curva">Biomasa durante el ciclo</h2>
-        <p id="biomasa-modelada"></p>
-        <p id="parametros-proyeccion"></p>
-        <form id="condiciones" class="condiciones">
-          <fieldset id="campos-condiciones" disabled>
-            <legend>Condiciones de la proyección</legend>
-            <div class="campos">
-              <label>Área cosechada (ha)
-                <input id="area-cosechada" name="area_cosechada_ha" type="number" min="0" step="any" required>
-              </label>
-              <label>Biomasa inicial (t/ha)
-                <input id="biomasa-inicial" name="biomasa_inicial_t_ha" type="number" step="any" required>
-              </label>
-              <label>Día de la primera medición
-                <input id="dia-inicial" name="dia_inicial" type="number" min="0" step="1" required>
-              </label>
-              <label>Día previsto de cosecha
-                <input id="dia-cosecha" name="dia_cosecha" type="number" min="1" step="1" required>
-              </label>
-            </div>
-            <p>Cuenta ambos días desde la siembra. Los campos parten de valores de ejemplo. La tasa de crecimiento, la capacidad y el índice de cosecha son supuestos para el cultivo seleccionado.</p>
-          </fieldset>
-        </form>
-        <div class="resultado-proyeccion">
-          <label for="logistico">Cosecha proyectada</label>
-          <output id="logistico" form="condiciones" for="area-cosechada biomasa-inicial dia-inicial dia-cosecha">—</output>
-        </div>
-        <p id="estado-proyeccion" role="status"></p>
-        <div class="controles-comparacion">
-          <button id="guardar-curva" type="button" disabled>Guardar curva para comparar</button>
-          <p>Cambia de cultivo después de guardar su curva. La gráfica compara biomasa seca por hectárea. En papa incluye los tubérculos.</p>
-          <p id="estado-comparacion" role="status"></p>
-        </div>
-        <canvas id="grafica" role="img" aria-label="Curvas de biomasa seca en toneladas por hectárea"></canvas>
-        <ul id="leyenda-curvas" class="leyenda-curvas" aria-label="Cultivos en la gráfica"></ul>
-        <p id="resumen-curva"></p>
-      </section>
-
-    </div>
-
     <section class="panel observaciones" aria-labelledby="titulo-observaciones">
       <h2 id="titulo-observaciones">Datos observados</h2>
       <p>Registra mediciones de biomasa o cosecha. Esta tabla reúne las observaciones guardadas en la app.</p>
@@ -159,6 +74,96 @@
           <tbody id="filas-observaciones"></tbody>
         </table>
       </div>
+    </section>
+
+    <section class="panel selector" aria-labelledby="cultivos-locales">
+      <h2 id="cultivos-locales">Cultivos de Facatativá</h2>
+      <label for="cultivo">Selecciona un cultivo</label>
+      <select id="cultivo" disabled></select>
+      <p id="ficha-cultivo" aria-live="polite"></p>
+    </section>
+
+    <div id="simulaciones">
+      <section aria-labelledby="comparacion">
+        <div class="encabezado"><h2 id="comparacion">Cosecha estimada</h2><span class="etiqueta">Escenario modelado</span></div>
+        <p id="estado-modelos" role="status">Cargando estimaciones…</p>
+        <div class="modelos">
+          <article id="tarjeta-referencia">
+            <h3>Área y rendimiento</h3>
+            <p class="valor" id="referencia">—</p>
+            <p class="formula">Q = A × Y</p>
+            <p>Multiplica el área cosechada por el rendimiento de referencia.</p>
+            <a href="https://inventariosen.dane.gov.co/ooee/ooee/19/">Fuente de variables · EVA</a>
+          </article>
+          <article>
+            <h3>Crecimiento logístico</h3>
+            <p class="formula">dB/dt = rB(1 − B/K)</p>
+            <p>Simula la biomasa y estima la materia seca del producto cosechado.</p>
+            <a id="estudio-frijol" href="https://publicacoes.unifal-mg.edu.br/revistas/index.php/sigmae/article/download/974/656/3890">Estudio de biomasa en fríjol común</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="curva">
+        <h2 id="curva">Biomasa durante el ciclo</h2>
+        <p id="biomasa-modelada"></p>
+        <p id="parametros-proyeccion"></p>
+        <p id="estado-puntos" role="status"></p>
+        <label for="medicion-inicial">Usar una medición como condición inicial</label>
+        <select id="medicion-inicial" disabled>
+          <option value="">Elegir una medición de biomasa</option>
+        </select>
+        <form id="condiciones" class="condiciones">
+          <fieldset id="campos-condiciones" disabled>
+            <legend>Condiciones de la proyección</legend>
+            <div class="campos">
+              <label>Área cosechada (ha)
+                <input id="area-cosechada" name="area_cosechada_ha" type="number" min="0" step="any" required>
+              </label>
+              <label>Biomasa inicial (t/ha)
+                <input id="biomasa-inicial" name="biomasa_inicial_t_ha" type="number" step="any" required>
+              </label>
+              <label>Día de la primera medición
+                <input id="dia-inicial" name="dia_inicial" type="number" min="0" step="1" required>
+              </label>
+              <label>Día previsto de cosecha
+                <input id="dia-cosecha" name="dia_cosecha" type="number" min="1" step="1" required>
+              </label>
+            </div>
+            <p>Cuenta ambos días desde la siembra. Los campos parten de valores de ejemplo. La tasa de crecimiento, la capacidad y el índice de cosecha son supuestos para el cultivo seleccionado.</p>
+          </fieldset>
+        </form>
+        <div class="resultado-proyeccion">
+          <label for="logistico">Cosecha proyectada</label>
+          <output id="logistico" form="condiciones" for="area-cosechada biomasa-inicial dia-inicial dia-cosecha">—</output>
+        </div>
+        <p id="estado-proyeccion" role="status"></p>
+        <div class="controles-comparacion">
+          <button id="guardar-curva" type="button" disabled>Guardar curva para comparar</button>
+          <p>Cambia de cultivo después de guardar su curva. La gráfica compara biomasa seca por hectárea. En papa incluye los tubérculos.</p>
+          <p id="estado-comparacion" role="status"></p>
+        </div>
+        <canvas id="grafica" role="img" aria-label="Curvas proyectadas y puntos de biomasa observada en toneladas por hectárea" aria-describedby="estado-puntos"></canvas>
+        <ul id="leyenda-curvas" class="leyenda-curvas" aria-label="Cultivos en la gráfica"></ul>
+        <p id="resumen-curva"></p>
+      </section>
+
+    </div>
+
+    <section class="panel" aria-labelledby="titulo-cosechas">
+      <div class="encabezado">
+        <h2 id="titulo-cosechas">Cosechas reportadas en Facatativá</h2>
+        <label>Año <select id="anio-cosechas" disabled></select></label>
+      </div>
+      <p>Producción agrícola reportada, en toneladas según la presentación indicada.</p>
+      <p id="estado-cosechas" role="status">Cargando registros de la UPRA…</p>
+      <figure class="comparacion-cosechas" aria-labelledby="titulo-cosechas" aria-describedby="fuente-cosechas">
+        <ol id="barras-cosechas"></ol>
+        <figcaption id="fuente-cosechas">
+          <a href="https://www.datos.gov.co/d/uejq-wxrr">Fuente: Evaluaciones Agropecuarias Municipales, UPRA (2019–2025)</a>
+          <p>Para cultivos transitorios, desde 2022 la EVA registra cosechas efectivas del periodo. En 2019–2021 atribuye la producción a las siembras del periodo.</p>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="panel bibliografia" aria-labelledby="referencias">

@@ -92,3 +92,13 @@ canvas { display: block; width: 100%; height: clamp(15rem, 34vw, 24rem); }
 .controles-comparacion p { margin-bottom: .35rem; }
 .leyenda-curvas { padding-left: 1.2rem; }
 .leyenda-curvas button { margin-left: .55rem; padding: .15rem .45rem; font-size: .875rem; }
+
+#medicion-inicial {
+  display: block;
+  max-width: 100%;
+  margin: .35rem 0 1rem;
+  padding: .4rem;
+  color: inherit;
+  font: inherit;
+}
+#estado-puntos { color: #873b1c; }

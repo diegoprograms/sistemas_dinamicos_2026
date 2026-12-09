@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 
 from backend import aportes
 from subsistemas.produccion import observaciones
-from subsistemas.produccion.logistico import simular_logistico
+from subsistemas.produccion.modelo_matematico_produccion import simular_logistico
 from subsistemas.produccion.modelo import calcular
 
 DIRECTORIO = Path(__file__).resolve().parent

@@ -31,6 +31,11 @@ la solución analítica para cada día del ciclo. La cosecha de grano seco en
 toneladas se estima al multiplicar la biomasa final por el índice de cosecha
 y el área cosechada.
 
+La solución analítica se evalúa para cada día en
+[`comun/modelos/logistico.py`](../../comun/modelos/logistico.py).
+[`modelo_matematico_produccion.py`](modelo_matematico_produccion.py)
+llama a esa función y convierte la biomasa final en un flujo de cosecha.
+
 | Parámetro TOML | Interpretación |
 | --- | --- |
 | `biomasa_inicial_t_ha` | Biomasa aérea seca al inicio del ciclo, en t/ha. |
@@ -66,3 +71,14 @@ el día final representa la evaluación acumulada de un escenario simplificado c
 una sola fecha y un índice fijo. Para representar cosechas sucesivas harían
 falta fechas y masas recolectadas en cada pase. Los valores de todos los
 escenarios son sintéticos y quedan por ajustar a observaciones locales.
+
+### Tasa constante o variable
+
+Con capacidad fija, el exponente de la solución usa la tasa acumulada
+`R(t)`. Si la tasa es constante, `R(t) = r × t`. Si cambia por día,
+`R(n)` es la suma de las tasas de los primeros `n` intervalos diarios.
+
+Desde Python, `simular_logistico()` acepta en `tasa_diaria` un número
+positivo o una secuencia de tasas no negativas, una por día simulado.
+La primera tasa corresponde al intervalo que empieza con la medición
+inicial. La página y los escenarios de ejemplo usan tasas constantes.

@@ -33,7 +33,9 @@ El servidor general está en `backend/app.py` y la navegación y los estilos
 comunes están en `frontend/`. Producción reúne su API en
 `subsistemas/produccion/api.py`, su pantalla en
 `subsistemas/produccion/frontend/` y sus datos en
-`subsistemas/produccion/datos/`.
+`subsistemas/produccion/datos/`. La ecuación logística compartida vive en
+`comun/modelos/logistico.py` y Producción la llama desde
+`subsistemas/produccion/modelo_matematico_produccion.py`.
 
 ## Abrir la app local
 
@@ -79,3 +81,10 @@ Producción, Consumo e Intercambio y pérdidas tienen registro manual,
 importación CSV y una tabla de consulta. Cada página ofrece su plantilla.
 Los registros incluyen la fuente, las unidades y la fecha de medición o
 movimiento. [Configuración de códigos y almacenamiento](backend/README.md#aportes-comunitarios).
+
+## Documentación e investigación
+
+La carpeta [investigacion/](investigacion/) reúne las
+[instrucciones del agente](investigacion/AGENTS.md), el
+[registro del desarrollo](investigacion/desarrollo.md) y el
+[borrador del artículo](investigacion/articulo.md).

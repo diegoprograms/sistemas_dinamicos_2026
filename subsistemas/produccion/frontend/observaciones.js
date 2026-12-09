@@ -45,6 +45,7 @@
       if (actual !== versionTabla) return;
       observaciones = datos.observaciones;
       mostrarTabla();
+      actualizarMediciones(observaciones);
     } catch {
       if (actual === versionTabla) estadoTabla.textContent = "No se pudo actualizar la tabla.";
     }

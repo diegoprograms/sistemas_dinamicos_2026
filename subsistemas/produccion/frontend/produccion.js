@@ -27,6 +27,49 @@ const trazosCurvas = [[], [8, 4], [3, 4], [10, 4, 2, 4], [14, 5], [2, 3]];
 let proyeccion;
 let temporizador;
 let version = 0;
+const medicionInicial = document.querySelector("#medicion-inicial");
+const estadoPuntos = document.querySelector("#estado-puntos");
+let mediciones = [];
+let puntosVisibles = [];
+
+function actualizarMediciones(filas) {
+  mediciones = filas.filter(({ tipo }) => tipo === "biomasa").map((fila) => ({
+    ...fila,
+    biomasa_t_ha: fila.masa_seca_g / fila.area_m2 * 0.01,
+  }));
+  refrescarPuntos();
+}
+
+function refrescarPuntos() {
+  const seleccion = medicionInicial.value ? puntosVisibles[Number(medicionInicial.value)] : undefined;
+  puntosVisibles = mediciones.filter(({ cultivo }) => cultivo === proyeccion?.cultivo);
+  const opciones = document.createDocumentFragment();
+  opciones.append(new Option("Elegir una medición de biomasa", ""));
+  puntosVisibles.forEach((punto, i) => {
+    opciones.append(new Option(
+      punto.fecha + " · " + punto.lote + " · Día " + punto.dia_desde_siembra +
+      " · " + numero.format(punto.biomasa_t_ha) + " t/ha",
+      String(i),
+    ));
+  });
+  medicionInicial.replaceChildren(opciones);
+  const indice = puntosVisibles.indexOf(seleccion);
+  medicionInicial.value = indice < 0 ? "" : String(indice);
+  medicionInicial.disabled = !puntosVisibles.length;
+  estadoPuntos.textContent = puntosVisibles.length
+    ? "● " + puntosVisibles.length + " mediciones de biomasa del cultivo activo. Los puntos pueden corresponder a distintos lotes."
+    : "Cuando registres biomasa para el cultivo activo, las mediciones aparecerán aquí.";
+  actualizarComparacion();
+}
+
+medicionInicial.addEventListener("change", () => {
+  if (!medicionInicial.value) return;
+  const punto = puntosVisibles[Number(medicionInicial.value)];
+  formulario.elements.biomasa_inicial_t_ha.value = punto.biomasa_t_ha;
+  formulario.elements.dia_inicial.value = punto.dia_desde_siembra;
+  programarProyeccion();
+});
+
 
 function seriesVisibles() {
   const series = new Map(guardadas);
@@ -47,9 +90,14 @@ function dibujar(series) {
   const base = alto - 44;
   const superior = 16;
   const derecha = ancho - 20;
-  const inicio = Math.min(...series.map(({ datos }) => datos.dia_inicial));
-  const fin = Math.max(...series.map(({ datos }) => datos.dia_cosecha));
-  const maximo = Math.max(...series.map(({ datos }) => datos.biomasa.at(-1)));
+  let inicio = Math.min(...series.map(({ datos }) => datos.dia_inicial));
+  let fin = Math.max(...series.map(({ datos }) => datos.dia_cosecha));
+  let maximo = Math.max(...series.map(({ datos }) => datos.biomasa.at(-1)));
+  for (const punto of puntosVisibles) {
+    inicio = Math.min(inicio, punto.dia_desde_siembra);
+    fin = Math.max(fin, punto.dia_desde_siembra);
+    maximo = Math.max(maximo, punto.biomasa_t_ha);
+  }
   const x = (dia) => izquierda + (dia - inicio) / (fin - inicio) * (derecha - izquierda);
   const y = (valor) => base - valor / maximo * (base - superior);
 
@@ -78,6 +126,16 @@ function dibujar(series) {
     ctx.lineWidth = 3;
     ctx.strokeStyle = coloresCurvas[estilo];
     ctx.setLineDash(trazosCurvas[estilo]);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#9b4019";
+  ctx.strokeStyle = "#fff";
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([]);
+  for (const punto of puntosVisibles) {
+    ctx.beginPath();
+    ctx.arc(x(punto.dia_desde_siembra), y(punto.biomasa_t_ha), 5, 0, 2 * Math.PI);
+    ctx.fill();
     ctx.stroke();
   }
 }
@@ -147,7 +205,7 @@ function mostrarProyeccion(datos) {
     " t/ha de biomasa. Día " + datos.dia_cosecha + ": " +
     numero.format(datos.biomasa.at(-1)) + " t/ha de biomasa y " +
     numero.format(datos.logistico.toneladas) + " t proyectadas de " + datos.logistico.producto.toLocaleLowerCase("es-CO") + ".";
-  actualizarComparacion();
+  refrescarPuntos();
 }
 
 async function cargarModelos(cultivo = "frijol") {
@@ -159,7 +217,7 @@ async function cargarModelos(cultivo = "frijol") {
   proyeccion = undefined;
   guardarCurva.disabled = true;
   estadoComparacion.textContent = "";
-  actualizarComparacion();
+  refrescarPuntos();
   for (const id of ["logistico", "biomasa-modelada", "parametros-proyeccion", "resumen-curva"]) {
     document.getElementById(id).textContent = "";
   }
@@ -189,7 +247,8 @@ function programarProyeccion() {
   const actual = ++version;
   const entradas = formulario.elements;
   if (!formulario.checkValidity() || entradas.biomasa_inicial_t_ha.valueAsNumber <= 0) {
-    estadoProyeccion.textContent = "Revisa los campos. Se muestra la última proyección válida.";
+    estadoProyeccion.textContent =
+      "La biomasa inicial debe ser mayor que cero y puede llegar hasta la capacidad del escenario. Revisa los campos. Se muestra la última proyección válida.";
     return;
   }
   if (entradas.dia_cosecha.valueAsNumber <= entradas.dia_inicial.valueAsNumber) {
@@ -215,7 +274,12 @@ function programarProyeccion() {
   }, 300);
 }
 
-formulario.addEventListener("input", programarProyeccion);
+formulario.addEventListener("input", (evento) => {
+  if (["biomasa_inicial_t_ha", "dia_inicial"].includes(evento.target.name)) {
+    medicionInicial.value = "";
+  }
+  programarProyeccion();
+});
 formulario.addEventListener("submit", (evento) => evento.preventDefault());
 new ResizeObserver(() => {
   if (lienzo.clientWidth) dibujar(seriesVisibles());

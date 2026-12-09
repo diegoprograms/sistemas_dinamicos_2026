@@ -37,3 +37,10 @@ guardar una proyección por cultivo durante la sesión. Si vuelves a un cultivo
 guardado, se muestra su proyección activa mientras lo editas. Pulsa
 **Actualizar curva guardada** para sustituir la versión que se conserva al
 cambiar de cultivo.
+
+**Datos observados** aparece antes del modelo. La gráfica superpone las
+mediciones de biomasa del cultivo activo como puntos de materia seca en
+t/ha. El selector **Usar una medición como condición inicial** copia su
+biomasa y su día desde la siembra al formulario. Las observaciones de
+cosecha permanecen en la tabla. La visualización conserva los parámetros
+de crecimiento del escenario seleccionado.
