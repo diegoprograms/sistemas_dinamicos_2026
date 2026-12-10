@@ -2,6 +2,7 @@
   const registro = document.querySelector("#registro-observacion");
   const importar = document.querySelector("#importar-observaciones");
   const filtro = document.querySelector("#filtro-observaciones");
+  const filtroLote = document.querySelector("#filtro-lote-observaciones");
   const estado = document.querySelector("#estado-observaciones");
   const estadoTabla = document.querySelector("#estado-tabla-observaciones");
   const cuerpo = document.querySelector("#filas-observaciones");
@@ -16,7 +17,12 @@
     "data:text/csv;charset=utf-8," + encodeURIComponent(columnas + "\r\n");
 
   function mostrarTabla() {
-    const visibles = observaciones.filter((fila) => !filtro.value || fila.cultivo === filtro.value);
+    const porCultivo = observaciones.filter((fila) => !filtro.value || fila.cultivo === filtro.value);
+    const lotes = lotesObservados(porCultivo);
+    mostrarOpcionesLote(filtroLote, lotes, "Todos los lotes");
+    const orden = new Map(lotes.map(([clave], i) => [clave, i]));
+    const visibles = porCultivo.filter((fila) => !filtroLote.value || claveLote(fila) === filtroLote.value)
+      .sort((a, b) => orden.get(claveLote(a)) - orden.get(claveLote(b)) || b.fecha.localeCompare(a.fecha));
     const fragmento = document.createDocumentFragment();
     for (const fila of visibles) {
       const tr = document.createElement("tr");
@@ -89,6 +95,7 @@
     });
   });
   filtro.addEventListener("change", mostrarTabla);
+  filtroLote.addEventListener("change", mostrarTabla);
   document.querySelector("#recargar-observaciones").addEventListener("click", actualizarTabla);
 
   solicitar("/cultivos.json").then((cultivos) => {

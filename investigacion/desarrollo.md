@@ -51,3 +51,10 @@ La gráfica superpone las mediciones de biomasa del cultivo activo y permite
 usar una observación como condición inicial. Se muestran puntos por
 medición y pueden corresponder a lotes distintos. El ajuste y la validación
 del modelo con series por lote quedan pendientes.
+
+## Consulta de observaciones por lote
+
+La tabla se agrupa por lote y comunidad y se ordena por fecha dentro de
+cada grupo. En la gráfica se elige un lote del cultivo activo y se muestran
+sus mediciones de biomasa y sus opciones de condición inicial. El cambio es
+de visualización y conserva las observaciones y los cálculos guardados.

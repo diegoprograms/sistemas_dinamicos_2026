@@ -44,3 +44,9 @@ t/ha. El selector **Usar una medición como condición inicial** copia su
 biomasa y su día desde la siembra al formulario. Las observaciones de
 cosecha permanecen en la tabla. La visualización conserva los parámetros
 de crecimiento del escenario seleccionado.
+
+La tabla agrupa las observaciones por lote y comunidad. Dentro de cada lote
+muestra primero las fechas más recientes. El filtro permite ver un lote o
+todos. La gráfica usa un solo lote de observaciones por vez y el selector
+de condición inicial ofrece mediciones de ese lote. Usa un identificador de
+lote distinto por ciclo si vuelves a sembrar en la misma parcela.

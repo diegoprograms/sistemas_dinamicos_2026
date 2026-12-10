@@ -27,10 +27,34 @@ const trazosCurvas = [[], [8, 4], [3, 4], [10, 4, 2, 4], [14, 5], [2, 3]];
 let proyeccion;
 let temporizador;
 let version = 0;
+function claveLote({ comunidad, lote }) {
+  return JSON.stringify([comunidad ?? null, lote]);
+}
+
+function lotesObservados(filas) {
+  const lotes = new Map();
+  for (const fila of filas) {
+    const etiqueta = fila.lote + " · " + (fila.comunidad || "Registro anterior");
+    lotes.set(claveLote(fila), etiqueta);
+  }
+  return [...lotes].sort(([, a], [, b]) => a.localeCompare(b, "es", { numeric: true }));
+}
+
+function mostrarOpcionesLote(control, lotes, primeraOpcion) {
+  const anterior = control.value;
+  const opciones = document.createDocumentFragment();
+  if (primeraOpcion) opciones.append(new Option(primeraOpcion, ""));
+  for (const [clave, etiqueta] of lotes) opciones.append(new Option(etiqueta, clave));
+  control.replaceChildren(opciones);
+  if (lotes.some(([clave]) => clave === anterior)) control.value = anterior;
+}
+
+const loteGrafica = document.querySelector("#lote-grafica");
 const medicionInicial = document.querySelector("#medicion-inicial");
 const estadoPuntos = document.querySelector("#estado-puntos");
 let mediciones = [];
 let puntosVisibles = [];
+let condicionInicialEjemplo;
 
 function actualizarMediciones(filas) {
   mediciones = filas.filter(({ tipo }) => tipo === "biomasa").map((fila) => ({
@@ -42,7 +66,11 @@ function actualizarMediciones(filas) {
 
 function refrescarPuntos() {
   const seleccion = medicionInicial.value ? puntosVisibles[Number(medicionInicial.value)] : undefined;
-  puntosVisibles = mediciones.filter(({ cultivo }) => cultivo === proyeccion?.cultivo);
+  const medicionesCultivo = mediciones.filter(({ cultivo }) => cultivo === proyeccion?.cultivo);
+  const lotes = lotesObservados(medicionesCultivo);
+  mostrarOpcionesLote(loteGrafica, lotes, lotes.length ? "" : "Sin lotes con biomasa");
+  loteGrafica.disabled = !lotes.length;
+  puntosVisibles = medicionesCultivo.filter((fila) => claveLote(fila) === loteGrafica.value);
   const opciones = document.createDocumentFragment();
   opciones.append(new Option("Elegir una medición de biomasa", ""));
   puntosVisibles.forEach((punto, i) => {
@@ -53,14 +81,26 @@ function refrescarPuntos() {
     ));
   });
   medicionInicial.replaceChildren(opciones);
-  const indice = puntosVisibles.indexOf(seleccion);
+  const indice = seleccion ? puntosVisibles.findIndex(
+    (punto) => JSON.stringify(punto) === JSON.stringify(seleccion),
+  ) : -1;
   medicionInicial.value = indice < 0 ? "" : String(indice);
   medicionInicial.disabled = !puntosVisibles.length;
   estadoPuntos.textContent = puntosVisibles.length
-    ? "● " + puntosVisibles.length + " mediciones de biomasa del cultivo activo. Los puntos pueden corresponder a distintos lotes."
-    : "Cuando registres biomasa para el cultivo activo, las mediciones aparecerán aquí.";
+    ? "● " + puntosVisibles.length + " mediciones de biomasa del lote seleccionado."
+    : "Cuando registres biomasa para el cultivo activo, las podrás elegir su lote aquí.";
   actualizarComparacion();
 }
+
+loteGrafica.addEventListener("change", () => {
+  const usabaMedicion = medicionInicial.value !== "";
+  refrescarPuntos();
+  if (usabaMedicion && condicionInicialEjemplo) {
+    formulario.elements.biomasa_inicial_t_ha.value = condicionInicialEjemplo.biomasa;
+    formulario.elements.dia_inicial.value = condicionInicialEjemplo.dia;
+    programarProyeccion();
+  }
+});
 
 medicionInicial.addEventListener("change", () => {
   if (!medicionInicial.value) return;
@@ -229,6 +269,7 @@ async function cargarModelos(cultivo = "frijol") {
     if (actual !== version) return;
     const entradas = formulario.elements;
     entradas.area_cosechada_ha.value = datos.area_cosechada_ha;
+    condicionInicialEjemplo = { biomasa: datos.biomasa[0], dia: datos.dia_inicial };
     entradas.biomasa_inicial_t_ha.value = datos.biomasa[0];
     entradas.biomasa_inicial_t_ha.max = datos.capacidad_t_ha;
     entradas.dia_inicial.value = datos.dia_inicial;

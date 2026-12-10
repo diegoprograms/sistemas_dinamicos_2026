@@ -65,6 +65,7 @@
       <p id="estado-observaciones" role="status"></p>
       <div class="encabezado">
         <label>Filtrar por cultivo <select id="filtro-observaciones"><option value="">Todos</option></select></label>
+        <label>Filtrar por lote <select id="filtro-lote-observaciones"><option value="">Todos los lotes</option></select></label>
         <button id="recargar-observaciones" type="button">Actualizar tabla</button>
       </div>
       <p id="estado-tabla-observaciones" role="status"></p>
@@ -108,6 +109,8 @@
         <h2 id="curva">Biomasa durante el ciclo</h2>
         <p id="biomasa-modelada"></p>
         <p id="parametros-proyeccion"></p>
+        <label for="lote-grafica">Lote de las mediciones en la gráfica</label>
+        <select id="lote-grafica" disabled><option value="">Sin lotes con biomasa</option></select>
         <p id="estado-puntos" role="status"></p>
         <label for="medicion-inicial">Usar una medición como condición inicial</label>
         <select id="medicion-inicial" disabled>

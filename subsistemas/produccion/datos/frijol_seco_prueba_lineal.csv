@@ -1,0 +1,9 @@
+cultivo,fecha,lote,tipo,dia_desde_siembra,area_m2,masa_seca_g,fuente
+frijol,2026-02-11,LOTE-SINTETICO-LINEAL,biomasa,10,0.30,15,Ejemplo sintético de crecimiento lineal
+frijol,2026-02-26,LOTE-SINTETICO-LINEAL,biomasa,25,0.30,37.5,Ejemplo sintético de crecimiento lineal
+frijol,2026-03-13,LOTE-SINTETICO-LINEAL,biomasa,40,0.30,60,Ejemplo sintético de crecimiento lineal
+frijol,2026-03-28,LOTE-SINTETICO-LINEAL,biomasa,55,0.30,82.5,Ejemplo sintético de crecimiento lineal
+frijol,2026-04-12,LOTE-SINTETICO-LINEAL,biomasa,70,0.30,105,Ejemplo sintético de crecimiento lineal
+frijol,2026-04-27,LOTE-SINTETICO-LINEAL,biomasa,85,0.30,127.5,Ejemplo sintético de crecimiento lineal
+frijol,2026-05-12,LOTE-SINTETICO-LINEAL,biomasa,100,0.30,150,Ejemplo sintético de crecimiento lineal
+frijol,2026-05-12,LOTE-SINTETICO-LINEAL,cosecha,100,0.30,60,Ejemplo sintético de cosecha
