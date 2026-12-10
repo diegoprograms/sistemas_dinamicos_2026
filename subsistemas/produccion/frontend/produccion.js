@@ -15,6 +15,8 @@ async function solicitar(ruta, signal) {
   return datos;
 }
 
+const catalogo = solicitar("/cultivos.json");
+
 const formulario = document.querySelector("#condiciones");
 const campos = document.querySelector("#campos-condiciones");
 const estadoProyeccion = document.querySelector("#estado-proyeccion");
@@ -361,7 +363,7 @@ async function cargarReferencias() {
 
 async function cargarCatalogo() {
   try {
-    const cultivos = await solicitar("/cultivos.json");
+    const cultivos = await catalogo;
     selector.replaceChildren(...cultivos.map(({ id, nombre }) => new Option(nombre, id)));
     selector.disabled = false;
 

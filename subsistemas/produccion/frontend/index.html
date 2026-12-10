@@ -19,6 +19,13 @@
       <p>Compara la cosecha estimada y explora el crecimiento del cultivo durante el ciclo.</p>
     </section>
 
+    <section class="panel selector" aria-labelledby="cultivos-locales">
+      <h2 id="cultivos-locales">Cultivos de Facatativá</h2>
+      <label for="cultivo">Selecciona un cultivo</label>
+      <select id="cultivo" disabled></select>
+      <p id="ficha-cultivo" aria-live="polite"></p>
+    </section>
+
     <section class="panel observaciones" aria-labelledby="titulo-observaciones">
       <h2 id="titulo-observaciones">Datos observados</h2>
       <p>Registra mediciones de biomasa o cosecha. Esta tabla reúne las observaciones guardadas en la app.</p>
@@ -64,7 +71,6 @@
       </details>
       <p id="estado-observaciones" role="status"></p>
       <div class="encabezado">
-        <label>Filtrar por cultivo <select id="filtro-observaciones"><option value="">Todos</option></select></label>
         <label>Filtrar por lote <select id="filtro-lote-observaciones"><option value="">Todos los lotes</option></select></label>
         <button id="recargar-observaciones" type="button">Actualizar tabla</button>
       </div>
@@ -75,13 +81,6 @@
           <tbody id="filas-observaciones"></tbody>
         </table>
       </div>
-    </section>
-
-    <section class="panel selector" aria-labelledby="cultivos-locales">
-      <h2 id="cultivos-locales">Cultivos de Facatativá</h2>
-      <label for="cultivo">Selecciona un cultivo</label>
-      <select id="cultivo" disabled></select>
-      <p id="ficha-cultivo" aria-live="polite"></p>
     </section>
 
     <div id="simulaciones">

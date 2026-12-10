@@ -1,7 +1,6 @@
 (() => {
   const registro = document.querySelector("#registro-observacion");
   const importar = document.querySelector("#importar-observaciones");
-  const filtro = document.querySelector("#filtro-observaciones");
   const filtroLote = document.querySelector("#filtro-lote-observaciones");
   const estado = document.querySelector("#estado-observaciones");
   const estadoTabla = document.querySelector("#estado-tabla-observaciones");
@@ -17,7 +16,7 @@
     "data:text/csv;charset=utf-8," + encodeURIComponent(columnas + "\r\n");
 
   function mostrarTabla() {
-    const porCultivo = observaciones.filter((fila) => !filtro.value || fila.cultivo === filtro.value);
+    const porCultivo = observaciones.filter((fila) => !selector.value || fila.cultivo === selector.value);
     const lotes = lotesObservados(porCultivo);
     mostrarOpcionesLote(filtroLote, lotes, "Todos los lotes");
     const orden = new Map(lotes.map(([clave], i) => [clave, i]));
@@ -94,15 +93,14 @@
       return archivo.arrayBuffer();
     });
   });
-  filtro.addEventListener("change", mostrarTabla);
+  selector.addEventListener("change", mostrarTabla);
   filtroLote.addEventListener("change", mostrarTabla);
   document.querySelector("#recargar-observaciones").addEventListener("click", actualizarTabla);
 
-  solicitar("/cultivos.json").then((cultivos) => {
+  catalogo.then((cultivos) => {
     for (const { id, nombre } of cultivos) {
       nombres.set(id, nombre);
       registro.elements.cultivo.add(new Option(nombre, id));
-      filtro.add(new Option(nombre, id));
     }
   }).catch(() => {
     estado.textContent = "No se pudo cargar el catálogo para el registro manual.";

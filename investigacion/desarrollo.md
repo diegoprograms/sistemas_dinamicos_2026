@@ -74,3 +74,9 @@ Se preparó un flujo de GitHub Actions para publicar el código de `main`.
 El cargador de PythonAnywhere usa el directorio privado de la instalación
 original para abrir las bases existentes. La activación en GitHub
 y la comprobación de la primera actualización quedan pendientes.
+
+## Selector de cultivo compartido
+
+La página de Producción usa el mismo selector de cultivo para la tabla de
+observaciones y los modelos. El selector se sitúa antes de la tabla. Los
+controles de lote y el registro manual conservan sus funciones.

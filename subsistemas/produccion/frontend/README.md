@@ -26,8 +26,8 @@ ajusta las toneladas proyectadas mientras la curva de biomasa por hectárea
 conserva sus valores.
 
 La sección **Datos observados** admite registro manual e importación de CSV.
-La tabla consulta los registros de todos los cultivos de la misma instancia
-y permite filtrarlos por cultivo. Las proyecciones siguen usando los
+La tabla y los modelos usan el selector de cultivo situado al inicio de la
+página. Las proyecciones siguen usando los
 parámetros elegidos en el formulario del modelo.
 
 Para comparar curvas logísticas, ajusta un cultivo y pulsa **Guardar curva
