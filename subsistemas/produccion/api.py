@@ -19,7 +19,7 @@ from subsistemas.produccion.modelo import calcular
 DIRECTORIO = Path(__file__).resolve().parent
 FRONTEND = DIRECTORIO / "frontend"
 DATOS = DIRECTORIO / "datos"
-BASE_OBSERVACIONES = DATOS / "privados/observaciones.sqlite3"
+BASE_OBSERVACIONES = aportes.DIRECTORIO_PRIVADO / "observaciones.sqlite3"
 CATALOGO = FRONTEND / "cultivos.json"
 CULTIVOS = {cultivo["id"]: cultivo for cultivo in json.loads(CATALOGO.read_text(encoding="utf-8"))}
 PAGINA = FRONTEND / "index.html"

@@ -1,0 +1,59 @@
+name: Desplegar en PythonAnywhere
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pythonanywhere-produccion
+  cancel-in-progress: false
+
+jobs:
+  despliegue:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONANYWHERE_USUARIO: diegoucundinamarca
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Preparar y verificar el código
+        run: |
+          python -m unittest discover -s subsistemas/produccion/tests
+          git archive --format=zip --output=facatativa-github.zip HEAD
+          python - <<'PY'
+          from pathlib import PurePosixPath
+          from zipfile import ZipFile
+
+          with ZipFile("facatativa-github.zip") as paquete:
+              for nombre in paquete.namelist():
+                  ruta = PurePosixPath(nombre)
+                  if "privados" in ruta.parts or ruta.suffix.lower() in {".sqlite", ".sqlite3", ".db"}:
+                      raise SystemExit(f"Archivo excluido del despliegue: {ruta}")
+          PY
+
+      - name: Subir la versión y recargar la app
+        env:
+          PYTHONANYWHERE_API_TOKEN: ${{ secrets.PYTHONANYWHERE_API_TOKEN }}
+        run: |
+          : "${PYTHONANYWHERE_API_TOKEN:?Configura el secreto en GitHub Actions}"
+          api="https://www.pythonanywhere.com/api/v0/user/$PYTHONANYWHERE_USUARIO"
+          inicio="/home/$PYTHONANYWHERE_USUARIO"
+          curl --fail --silent --show-error --max-time 60 --output /dev/null \
+            --header "Authorization: Token $PYTHONANYWHERE_API_TOKEN" \
+            --form 'content=@backend/pythonanywhere_inicio.py' \
+            "$api/files/path$inicio/facatativa_inicio.py"
+          curl --fail --silent --show-error --max-time 60 --output /dev/null \
+            --header "Authorization: Token $PYTHONANYWHERE_API_TOKEN" \
+            --form 'content=@facatativa-github.zip' \
+            "$api/files/path$inicio/facatativa-github.zip"
+          curl --fail --silent --show-error --max-time 60 --output /dev/null \
+            --header "Authorization: Token $PYTHONANYWHERE_API_TOKEN" --request POST \
+            "$api/webapps/$PYTHONANYWHERE_USUARIO.pythonanywhere.com/reload/"

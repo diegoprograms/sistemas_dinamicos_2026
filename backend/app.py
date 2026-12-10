@@ -35,15 +35,7 @@ RUTAS_POST = {
 }
 
 
-class Aplicacion(BaseHTTPRequestHandler):
-    def enviar(self, cuerpo, tipo, estado=200):
-        self.send_response(estado)
-        self.send_header("Content-Type", f"{tipo}; charset=utf-8")
-        self.send_header("Content-Length", str(len(cuerpo)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(cuerpo)
-
+class Rutas:
     def enviar_json(self, datos, estado=200):
         self.enviar(json.dumps(datos, ensure_ascii=False).encode(), "application/json", estado)
 
@@ -70,6 +62,16 @@ class Aplicacion(BaseHTTPRequestHandler):
             self.send_error(404)
         else:
             atender(self, solicitud)
+
+
+class Aplicacion(Rutas, BaseHTTPRequestHandler):
+    def enviar(self, cuerpo, tipo, estado=200):
+        self.send_response(estado)
+        self.send_header("Content-Type", f"{tipo}; charset=utf-8")
+        self.send_header("Content-Length", str(len(cuerpo)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(cuerpo)
 
 
 def main():

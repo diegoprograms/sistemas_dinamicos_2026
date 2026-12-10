@@ -11,7 +11,11 @@ import os
 from pathlib import Path
 import sqlite3
 
-BASE = Path(__file__).resolve().parents[1] / "subsistemas/produccion/datos/privados/aportes.sqlite3"
+DIRECTORIO_PRIVADO = Path(os.environ.get(
+    "APP_DATOS_PRIVADOS",
+    Path(__file__).resolve().parents[1] / "subsistemas/produccion/datos/privados",
+))
+BASE = DIRECTORIO_PRIVADO / "aportes.sqlite3"
 
 
 def comunidad(servidor):

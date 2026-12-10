@@ -58,3 +58,19 @@ La tabla se agrupa por lote y comunidad y se ordena por fecha dentro de
 cada grupo. En la gráfica se elige un lote del cultivo activo y se muestran
 sus mediciones de biomasa y sus opciones de condición inicial. El cambio es
 de visualización y conserva las observaciones y los cálculos guardados.
+
+## Preparación del alojamiento privado
+
+`backend/wsgi.py` ofrece una entrada para alojar la app en PythonAnywhere
+con autenticación para las páginas y las API. Comparte las rutas del servidor
+local. Se verificaron la exigencia de credenciales, las rutas de consulta,
+la validación de una solicitud POST, la falta de acceso HTTP directo a SQLite
+y las dos pruebas de Producción. Queda pendiente verificar el despliegue HTTPS
+y la migración en la cuenta de alojamiento.
+
+## Actualizaciones desde GitHub
+
+Se preparó un flujo de GitHub Actions para publicar el código de `main`.
+El cargador de PythonAnywhere usa el directorio privado de la instalación
+original para abrir las bases existentes. La activación en GitHub
+y la comprobación de la primera actualización quedan pendientes.

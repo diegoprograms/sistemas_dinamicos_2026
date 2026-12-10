@@ -41,3 +41,32 @@ directorio en almacenamiento persistente al publicar.
 
 Los registros observados quedan disponibles para consulta. Los modelos
 existentes siguen ejecutándose con sus entradas de simulación.
+
+## Despliegue automático en PythonAnywhere
+
+El flujo `.github/workflows/pythonanywhere.yml` ejecuta las pruebas de
+Producción, sube un ZIP del código de `main` y recarga la app mediante la API
+de PythonAnywhere. También se puede ejecutar desde **Actions**.
+
+1. Genera un token en **Account → API Token** de PythonAnywhere. Guárdalo
+   directamente en GitHub, en **Settings → Secrets and variables → Actions**,
+   como secreto `PYTHONANYWHERE_API_TOKEN`.
+2. Sube el flujo a `main` y espera a que termine correctamente la primera
+   ejecución de **Desplegar en PythonAnywhere**.
+3. En el archivo WSGI de PythonAnywhere conserva las asignaciones de
+   `APP_USUARIO` y `APP_CLAVE`. Elimina la línea que agrega
+   `~/facatativa` a `sys.path` y sustituye el import final de la app por:
+
+   ```python
+   sys.path.insert(0, str(Path.home()))
+   from facatativa_inicio import cargar
+
+   application = cargar()
+   ```
+
+4. Pulsa **Reload** y comprueba que siguen visibles tus observaciones.
+
+Conserva `~/facatativa/subsistemas/produccion/datos/privados/`. Las versiones
+publicadas usan ese directorio para abrir las mismas bases SQLite.
+La configuración WSGI y las credenciales se mantienen en PythonAnywhere.
+La renovación del plan gratuito se sigue haciendo desde su panel.
